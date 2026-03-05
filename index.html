@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>مساعد طبي - الهلال الأحمر الفلسطيني</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --red: #ee2d24;
+      --dark: #222;
+      --light: #f7f7f7;
+      --border: #ddd;
+      --green: #007a3d;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top, #ffffff 0, #f3f3f3 55%, #e6e6e6 100%);
+      color: var(--dark);
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 12px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 900px;
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.6fr);
+    }
+
+    @media (max-width: 768px) {
+      .card {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .hero {
+      background: linear-gradient(150deg, #ffffff 0, #ffecec 45%, #fdf4f4 100%);
+      border-inline-end: 1px solid rgba(0, 0, 0, 0.03);
+      padding: 28px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 0 2px #fff, 0 0 0 4px rgba(238, 45, 36, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .brand-logo img {
+      width: 110%;
+      height: 110%;
+      object-fit: contain;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-name {
+      font-weight: 700;
+      color: var(--red);
+      letter-spacing: 0.03em;
+      font-size: 1.05rem;
+    }
+
+    .brand-sub {
+      font-size: 0.8rem;
+      color: #555;
+    }
+
+    .hero-title {
+      margin: 6px 0 0;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .hero-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .badge {
+      font-size: 0.74rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.04);
+      background: rgba(238, 45, 36, 0.06);
+      color: var(--red);
+    }
+
+    .badge--green {
+      background: rgba(0, 122, 61, 0.06);
+      color: var(--green);
+    }
+
+    .hero-copy {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: #444;
+      margin-top: 4px;
+    }
+
+    .disclaimer {
+      margin-top: auto;
+      font-size: 0.75rem;
+      line-height: 1.6;
+      color: #777;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(0, 0, 0, 0.06);
+    }
+
+    .disclaimer strong {
+      color: var(--red);
+      font-weight: 600;
+    }
+
+    .chat {
+      padding: 22px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .chat-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .chat-title {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    .chat-status {
+      font-size: 0.78rem;
+      color: #2e7d32;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34c759;
+      box-shadow: 0 0 0 4px rgba(52, 199, 89, 0.25);
+    }
+
+    .chat-window {
+      margin-top: 8px;
+      flex: 1;
+      min-height: 220px;
+      max-height: 360px;
+      border-radius: 14px;
+      background: var(--light);
+      border: 1px solid var(--border);
+      padding: 12px 10px;
+      overflow-y: auto;
+      scroll-behavior: smooth;
+    }
+
+    .message {
+      max-width: 92%;
+      padding: 8px 11px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      margin: 4px 0;
+      position: relative;
+      word-break: break-word;
+    }
+
+    .message-user {
+      margin-inline-start: auto;
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .message-bot {
+      margin-inline-end: auto;
+      background: rgba(238, 45, 36, 0.06);
+      border: 1px solid rgba(238, 45, 36, 0.2);
+    }
+
+    .message-meta {
+      display: flex;
+      justify-content: flex-end;
+      font-size: 0.7rem;
+      color: #999;
+      margin-top: 1px;
+    }
+
+    .typing {
+      display: inline-flex;
+      gap: 3px;
+      align-items: center;
+      padding: 4px 2px 0;
+    }
+
+    .typing-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #bbb;
+      animation: typing 1s infinite ease-in-out;
+    }
+
+    .typing-dot:nth-child(2) {
+      animation-delay: 0.15s;
+    }
+
+    .typing-dot:nth-child(3) {
+      animation-delay: 0.3s;
+    }
+
+    @keyframes typing {
+      0%, 60%, 100% {
+        transform: translateY(0);
+        opacity: 0.4;
+      }
+      30% {
+        transform: translateY(-2px);
+        opacity: 1;
+      }
+    }
+
+    .chat-input-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .chat-input-wrapper {
+      flex: 1;
+      position: relative;
+    }
+
+    .chat-input {
+      width: 100%;
+      min-height: 44px;
+      max-height: 110px;
+      padding: 9px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      resize: none;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease,
+        border-radius 0.15s ease;
+    }
+
+    .chat-input:focus {
+      border-color: rgba(238, 45, 36, 0.7);
+      box-shadow: 0 0 0 1px rgba(238, 45, 36, 0.15);
+      border-radius: 16px;
+    }
+
+    .chat-input::placeholder {
+      color: #aaa;
+    }
+
+    .chat-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: stretch;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease, transform 0.08s ease,
+        box-shadow 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ee2d24, #c31f18);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(238, 45, 36, 0.35);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.7;
+      cursor: default;
+      box-shadow: none;
+    }
+
+    .btn-primary:not(:disabled):active {
+      transform: translateY(1px);
+      box-shadow: 0 3px 8px rgba(238, 45, 36, 0.35);
+    }
+
+    .btn-secondary {
+      background: #f4f4f4;
+      color: #555;
+      border: 1px solid #ddd;
+      padding-inline: 10px;
+    }
+
+    .btn-icon {
+      font-size: 0.9rem;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .preset-chip {
+      font-size: 0.76rem;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: #f5f5f5;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      cursor: pointer;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+
+    .preset-chip:hover {
+      background: #f0f0f0;
+      border-color: rgba(238, 45, 36, 0.35);
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <section class="card" aria-label="مساعد طبي للهلال الأحمر الفلسطيني">
+      <aside class="hero">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">
+            <img
+              src="Palestine_Red_Crescent_Society_logo.svg"
+              alt="شعار الهلال الأحمر الفلسطيني"
+            />
+          </div>
+          <div class="brand-text">
+            <div class="brand-name">جمعية الهلال الأحمر الفلسطيني</div>
+            <div class="brand-sub">مساعد طبي إلكتروني تجريبي</div>
+          </div>
+        </div>
+
+        <h1 class="hero-title">مساعد طبي أولي باللغة العربية</h1>
+
+        <div class="hero-badge-row">
+          <span class="badge">استفسارات صحية عامة</span>
+          <span class="badge badge--green">متوافر على مدار الساعة</span>
+        </div>
+
+        <p class="hero-copy">
+          اكتب عرضك أو سؤالك الصحي باللغة العربية، وسيحاول المساعد تصنيف حالتك
+          وإعطاء إرشادات عامة مثل متى تحتاج للراحة، ومتى يُفضّل مراجعة الطبيب،
+          ومتى تكون الحالة طارئة.
+        </p>
+
+        <p class="disclaimer">
+          <strong>تنبيه مهم:</strong> هذا المساعد لا يُقدِّم تشخيصًا طبيًا ولا
+          يُغني عن استشارة الطبيب أو الذهاب للطوارئ. في حال وجود ألم شديد،
+          صعوبة في التنفس، نزيف حاد أو أي حالة مقلقة، تواصل فورًا مع
+          الإسعاف/الطوارئ أو أقرب مركز طبي.
+        </p>
+      </aside>
+
+      <main class="chat">
+        <header class="chat-header">
+          <div class="chat-title">ابدأ المحادثة الآن</div>
+          <div class="chat-status" aria-live="polite">
+            <span class="dot"></span>
+            متصل
+          </div>
+        </header>
+
+        <div class="preset-row" aria-label="أمثلة على الأسئلة">
+          <button class="preset-chip" type="button">
+            عندي صداع قوي من أمس
+          </button>
+          <button class="preset-chip" type="button">
+            كم جرعة الباراسيتامول المسموحة؟
+          </button>
+          <button class="preset-chip" type="button">
+            حرارتي 39 درجة ماذا أفعل؟
+          </button>
+        </div>
+
+        <div
+          id="chat-window"
+          class="chat-window"
+          role="log"
+          aria-live="polite"
+          aria-label="منطقة الرسائل"
+        ></div>
+
+        <form class="chat-input-row" id="chat-form">
+          <div class="chat-input-wrapper">
+            <textarea
+              id="message-input"
+              class="chat-input"
+              rows="1"
+              placeholder="اكتب سؤالك الطبي هنا..."
+              autocomplete="off"
+            ></textarea>
+          </div>
+          <div class="chat-actions">
+            <button
+              type="submit"
+              class="btn btn-primary"
+              id="send-button"
+            >
+              <span class="btn-icon">إرسال</span>
+            </button>
+            <button
+              type="button"
+              class="btn btn-secondary"
+              id="clear-button"
+            >
+              مسح
+            </button>
+          </div>
+        </form>
+      </main>
+    </section>
+  </div>
+
+  <script>
+    const chatWindow = document.getElementById("chat-window");
+    const form = document.getElementById("chat-form");
+    const input = document.getElementById("message-input");
+    const sendButton = document.getElementById("send-button");
+    const clearButton = document.getElementById("clear-button");
+    const presetButtons = document.querySelectorAll(".preset-chip");
+
+    function appendMessage({ text, from = "bot", meta = "" }) {
+      const wrapper = document.createElement("div");
+      wrapper.className =
+        "message " + (from === "user" ? "message-user" : "message-bot");
+      wrapper.dir = "rtl";
+
+      const body = document.createElement("div");
+      body.textContent = text;
+      wrapper.appendChild(body);
+
+      if (meta) {
+        const metaEl = document.createElement("div");
+        metaEl.className = "message-meta";
+        metaEl.textContent = meta;
+        wrapper.appendChild(metaEl);
+      }
+
+      chatWindow.appendChild(wrapper);
+      chatWindow.scrollTop = chatWindow.scrollHeight;
+    }
+
+    function showTyping() {
+      const container = document.createElement("div");
+      container.className = "message message-bot";
+      container.id = "typing-indicator";
+
+      const typing = document.createElement("div");
+      typing.className = "typing";
+
+      for (let i = 0; i < 3; i++) {
+        const dot = document.createElement("span");
+        dot.className = "typing-dot";
+        typing.appendChild(dot);
+      }
+
+      container.appendChild(typing);
+      chatWindow.appendChild(container);
+      chatWindow.scrollTop = chatWindow.scrollHeight;
+    }
+
+    function hideTyping() {
+      const el = document.getElementById("typing-indicator");
+      if (el) {
+        el.remove();
+      }
+    }
+
+    async function sendMessage(text) {
+      const trimmed = text.trim();
+      if (!trimmed) return;
+
+      appendMessage({ text: trimmed, from: "user" });
+      input.value = "";
+      autoResize(input);
+
+      sendButton.disabled = true;
+      showTyping();
+
+      try {
+        const response = await fetch("/api/chat", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ message: trimmed }),
+        });
+
+        const data = await response.json();
+        hideTyping();
+
+        if (!response.ok) {
+          appendMessage({
+            text:
+              data && data.reply
+                ? data.reply
+                : "حدث خطأ أثناء إرسال الرسالة. حاول مرة أخرى.",
+            from: "bot",
+          });
+        } else {
+          appendMessage({
+            text: data.reply,
+            from: "bot",
+            meta: data.intent ? "التصنيف: " + data.intent : "",
+          });
+        }
+      } catch (err) {
+        hideTyping();
+        appendMessage({
+          text: "تعذر الاتصال بالخادم. تأكد أن الخدمة قيد التشغيل ثم حاول مجددًا.",
+          from: "bot",
+        });
+      } finally {
+        sendButton.disabled = false;
+        input.focus();
+      }
+    }
+
+    function autoResize(textarea) {
+      textarea.style.height = "auto";
+      textarea.style.height = Math.min(textarea.scrollHeight, 110) + "px";
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      sendMessage(input.value);
+    });
+
+    input.addEventListener("input", () => autoResize(input));
+
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage(input.value);
+      }
+    });
+
+    clearButton.addEventListener("click", () => {
+      chatWindow.innerHTML = "";
+      input.value = "";
+      autoResize(input);
+      input.focus();
+    });
+
+    presetButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        input.value = btn.textContent.trim();
+        autoResize(input);
+        input.focus();
+      });
+    });
+
+    // Initial welcome message
+    appendMessage({
+      text:
+        "مرحبًا بك في المساعد الطبي التجريبي للهلال الأحمر الفلسطيني. اكتب عرضك أو سؤالك الطبي بالعربية، وتذكّر أن هذه الخدمة للإرشاد العام ولا تُغني عن استشارة الطبيب.",
+      from: "bot",
+    });
+  </script>
+</body>
+</html>
+
