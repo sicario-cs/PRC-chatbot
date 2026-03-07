@@ -5,7 +5,7 @@ patterns = {
 
     "MedicationAdvice": re.compile(r"(دواء|جرعة|باراسيتامول|ماذا آخذ)"),
 
-    "FeverConcern": re.compile(r"(حرارتي\s*\d+|\d+\s*درجة|حرارة|أخفض الحرارة)"),
+    "FeverConcern": re.compile(r"(حرارتي\s*\d+\.?\d*|\d+\.?\d*\s*(درجة|خطيرة|حرارة)|حرارة|أخفض الحرارة)"),
 
     "DoctorVisit": re.compile(r"(متى أزور الطبيب|حالتي خطيرة|أحتاج فحص|زيارة الطبيب)"),
 

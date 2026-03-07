@@ -481,6 +481,12 @@
     const clearButton = document.getElementById("clear-button");
     const presetButtons = document.querySelectorAll(".preset-chip");
 
+    // When opening index.html as file (file://), call Flask on localhost
+    const API_BASE =
+      window.location.protocol === "file:"
+        ? "http://127.0.0.1:5000"
+        : "";
+
     function appendMessage({ text, from = "bot", meta = "" }) {
       const wrapper = document.createElement("div");
       wrapper.className =
@@ -540,7 +546,7 @@
       showTyping();
 
       try {
-        const response = await fetch("/api/chat", {
+        const response = await fetch(API_BASE + "/api/chat", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -569,7 +575,8 @@
       } catch (err) {
         hideTyping();
         appendMessage({
-          text: "تعذر الاتصال بالخادم. تأكد أن الخدمة قيد التشغيل ثم حاول مجددًا.",
+          text:
+            "تعذر الاتصال بالخادم. على الجهاز المحلي: شغّل الخادم بالأمر (python app.py) ثم افتح المتصفح على: http://127.0.0.1:5000",
           from: "bot",
         });
       } finally {
